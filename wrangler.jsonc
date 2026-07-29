@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "innova-smiles-education",
+  "account_id": "48ff2a2c5451d07505428b9f19f6cb09",
+  "compatibility_date": "2026-07-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "dist/client",
+    "not_found_handling": "none",
+    "binding": "ASSETS"
+  },
+  "images": { "binding": "IMAGES" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "innova-smiles-education-db",
+      "database_id": "f0f8e30c-067c-490a-95a6-06adc430937b"
+    }
+  ]
+}

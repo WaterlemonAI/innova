@@ -1,4 +1,4 @@
-import { getChatGPTUser } from "../../../chatgpt-auth";
+import { getAccessUser } from "../../../access-auth";
 import {
   deleteEntry,
   listEntries,
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 const ADMIN_EMAILS = new Set(["arbaz.uddin@gmail.com"]);
 
 async function authorized() {
-  const user = await getChatGPTUser();
+  const user = await getAccessUser();
   return user && ADMIN_EMAILS.has(user.email.toLowerCase()) ? user : null;
 }
 

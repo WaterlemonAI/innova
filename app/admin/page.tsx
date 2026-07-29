@@ -1,12 +1,14 @@
-import { chatGPTSignOutPath, requireChatGPTUser } from "../chatgpt-auth";
+import { getAccessUser } from "../access-auth";
 import AdminDashboard from "./AdminDashboard";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
+const ACCESS_SIGN_OUT_PATH = "/cdn-cgi/access/logout";
+
 export default async function AdminPage() {
-  const user = await requireChatGPTUser("/admin");
-  if (user.email.toLowerCase() !== "arbaz.uddin@gmail.com") {
+  const user = await getAccessUser();
+  if (!user || user.email.toLowerCase() !== "arbaz.uddin@gmail.com") {
     return (
       <main className="admin-denied">
         <div>
@@ -21,8 +23,8 @@ export default async function AdminPage() {
 
   return (
     <AdminDashboard
-      user={{ name: user.displayName, email: user.email }}
-      signOutUrl={chatGPTSignOutPath("/")}
+      user={{ name: user.email, email: user.email }}
+      signOutUrl={ACCESS_SIGN_OUT_PATH}
     />
   );
 }
